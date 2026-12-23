@@ -1,3 +1,4 @@
+import { databasePool } from './database-pool.mjs';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { readReplicas } from '@prisma/extension-read-replicas';
 import debug from 'debug';
@@ -888,7 +889,7 @@ function getClient() {
 
   const schema = getSchema();
 
-  const baseAdapter = new PrismaPg({ connectionString: url }, { schema });
+  const baseAdapter = new PrismaPg(databasePool(url), { schema });
 
   const baseClient = new PrismaClient({
     adapter: baseAdapter,
